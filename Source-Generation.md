@@ -14,7 +14,7 @@ This first example uses a spherical source, with necessary defined variables. Th
 import matplotlib.pyplot as plt
 
 SphereExample = wavepy.wavepy()
-SphereExample.Source = wavepy.pointSource()
+SphereExample.Source = wavepy.PointSource()
 
 plt.imshow(np.abs(SphereExample.Source)**2)
 ```
@@ -29,7 +29,7 @@ This example generates a Plane wave and uses a similar method of instantiation t
 import matplotlib.pyplot as plt
 
 PlaneExample = wavepy.wavepy()
-PlaneExample.Source = PlaneExample.pointSource()
+PlaneExample.Source = PlaneExample.PlaneSource()
 
 plt.imshow(np.abs(PlaneExample.Source)**2)
 ```
@@ -43,7 +43,7 @@ This example generates a Gaussian beam and again it uses the same method of inst
 import matplotlib.pyplot as plt
 
 GausExample = wavepy.wavepy()
-GausExample.Source = GausExample.gaussianBeam()
+GausExample.Source = GausExample.CollimatedGaussian()
 
 plt.imshow(np.abs(GausExample.Source)**2)
 ```
