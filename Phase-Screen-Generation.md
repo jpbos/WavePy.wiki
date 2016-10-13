@@ -9,7 +9,7 @@ This instance of WavePy has the default simulation characteristics visible in th
 The next step involves setting the turbulence strength parameter by matching the Fried coherence length to the equivalent Kolmogorov value.
 ```python
 # Set Turbulence strength parameter  
-LongRangeImaging.setCn2rytov(0.1)  
+LongRangeImaging.SetCn2Rytov(0.1)  
 ```
 This function uses a desired rytov number for calculation. The default simulation has a Cn2 value of 1e-16 and this is used to calculate a corresponding rytov number, but it is often of interest to change the rytov number when generate screens for validation or testing.
 
@@ -17,10 +17,10 @@ The last step is the actual generation. Below is an example of generation of a s
 ```python
 # Generation of phase screen  
 
-phz_hi = self.phase_screen()
+phz_hi = self.PhaseScreen()
 #FFT-based phase screens
 
-phz_lo = self.sh_phase(5)
+phz_lo = self.SubHarmonicComp(5)
 #sub harmonics  
 
 phz = phz_lo + phz_hi
@@ -38,10 +38,10 @@ The addition of multiple iterations or screens may also be wanted and it is as s
 # Iteration and multi-screen approach
 for iter in range(0, numberOfIterations,1):  
     for idxscr in range(0,self.NumScr,1):
-        phz_hi[:,:,idxscr] = self.phase_screen()
+        phz_hi[:,:,idxscr] = self.PhaseScreen()
         #FFT-based phase screens
 
-        phz_lo[:,:,idxscr] = self.sh_phase(5)
+        phz_lo[:,:,idxscr] = self.SubHarmonicComp(5)
         #sub harmonics
 
         phz[:,:,idxscr] = phz_lo[:,:,idxscr] + phz_hi[:,:,idxscr]
