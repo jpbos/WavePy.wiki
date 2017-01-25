@@ -17,10 +17,10 @@ The last step is the actual generation. Below is an example of generation of a s
 ```python
 # Generation of phase screen  
 
-phz_hi = self.PhaseScreen()
+phz_hi = LongRangeImaging.PhaseScreen()
 #FFT-based phase screens
 
-phz_lo = self.SubHarmonicComp(5)
+phz_lo = LongRangeImaging.SubHarmonicComp(5)
 #sub harmonics  
 
 phz = phz_lo + phz_hi
@@ -37,14 +37,14 @@ The addition of multiple iterations or screens may also be wanted and it is as s
 ```python
 # Iteration and multi-screen approach
 for iter in range(0, numberOfIterations,1):  
-    for idxscr in range(0,self.NumScr,1):
-        phz_hi[:,:,idxscr] = self.PhaseScreen()
+    for idxscr in range(0,LongRangeImaging.NumScr,1):
+        phz_hi[:,:,idxscr] = LongRangeImaging.PhaseScreen()
         #FFT-based phase screens
 
-        phz_lo[:,:,idxscr] = self.SubHarmonicComp(5)
+        phz_lo[:,:,idxscr] = LongRangeImaging.SubHarmonicComp(5)
         #sub harmonics
 
         phz[:,:,idxscr] = phz_lo[:,:,idxscr] + phz_hi[:,:,idxscr]
         #subharmonic compensated phase screens
 ```
-In the above multiple iterations of phase screen generation are run to achieve a number of random samples(numberOfOterations) for a specific scenario. Within the iterations loop, the screen loop is used to generate multiple screens(self.NumScr) along the chosen path.
+In the above multiple iterations of phase screen generation are run to achieve a number of random samples(numberOfOterations) for a specific scenario. Within the iterations loop, the screen loop is used to generate multiple screens(LongRangeImaging.NumScr) along the chosen path.
