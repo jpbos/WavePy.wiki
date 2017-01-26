@@ -1,0 +1,1 @@
+Examples and explanation for using the structure function and validation routines within WavePy
