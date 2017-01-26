@@ -49,4 +49,4 @@ plt.imshow(np.abs(test.Output)**2)
 ```
 The output is complex so taking the absolute value and squaring it is required to demonstrate its value in a pleasing image like this one:
 
-![](http://imgur.com/KtO7eTR)
+![](http://i.imgur.com/KtO7eTR.png)
