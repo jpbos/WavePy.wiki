@@ -5,7 +5,8 @@ import wavepy as wavepy
 import numpy as np
 
 test = wavepy.wavepy()
-#Using the SetCn2Rytov function here can be useful for setting the turbulence strength parameter when generating a structure function
+#Using the SetCn2Rytov function here can be useful for setting the 
+#turbulence strength parameter when generating a structure function
 
 phz_hi = test.PhaseScreen()
 phz_lo = test.SubHarmonicComp(5)
@@ -21,7 +22,8 @@ import numpy as np
 
 test = wavepy.wavepy()
 
-#The 5 is simply a parameter to define how many phase screens you would like to average together
+#The 5 is simply a parameter to define how many 
+#phase screens you would like to average together
 test.Validate(5)
 ```
 
